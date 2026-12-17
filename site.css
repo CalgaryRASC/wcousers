@@ -63,3 +63,9 @@ main.weather { padding: 2rem; max-width: none }
     #readings { grid-template-columns: minmax(0, 1fr) 6rem }
     #readings span { display: block; margin-left: 0 }
 }
+
+main.forecast { padding: clamp(1rem, 4vw, 3rem) }
+.forecast h1 { margin-bottom: 1rem }
+.forecast img { display: block }
+.forecast p { margin-top: 2.5rem }
+.forecast a { color: #6ea8fe }
