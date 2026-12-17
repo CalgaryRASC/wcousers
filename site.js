@@ -60,18 +60,34 @@ async function refresh() {
         if (!Number.isFinite(date.getTime())) throw Error();
         const stale = Date.now() - date.getTime() > 12 * 60000;
         message.classList.toggle('warning', stale);
-        message.textContent = (stale ? 'Outdated reading · ' : 'Observed ') +
-            date.toLocaleString('en-CA', {timeZone:'America/Edmonton', timeZoneName:'short'});
+        const options = {timeZone: 'America/Edmonton'};
+        const day = date.toLocaleDateString('en-US', {
+            ...options, month: 'short', day: 'numeric', year: 'numeric'
+        }).replace(/^([A-Za-z]{3}) /, '$1. ');
+        const time = date.toLocaleTimeString('en-US', {
+            ...options, hour: 'numeric', minute: '2-digit', hour12: true
+        }).replace('AM', 'a.m.').replace('PM', 'p.m.');
+        message.textContent = (stale ? 'Outdated reading · ' : '') + `Last Updated: ${day}, ${time}`;
         list.replaceChildren();
-        for (const [label,value] of [
-            ['Sky', data.sky], ['Temperature', data.temperature + ' °C'],
-            ['Relative humidity', data.relhumidity + '%'], ['Dew point', data.dewpoint + ' °C'],
-            ['Cloud temperature', data.cloudtemp + ' °C'], ['Cloud delta', data.clouddelta + ' °C']
+        for (const [icon, label, value, unit] of [
+            ['thermometer-half', 'Temperature', data.temperature, '°C'],
+            ['moisture', 'Relative Humidity', data.relhumidity, '%'],
+            ['cloud-fog2', 'Dew Point', data.dewpoint, '°C'],
+            ['cloud', 'Cloud Temperature', data.cloudtemp, '°C'],
+            ['cloud-moon', 'Cloud Delta', data.clouddelta, '°C']
         ]) {
             const term = document.createElement('dt');
+            const symbol = document.createElement('i');
+            symbol.className = 'bi bi-' + icon;
+            symbol.setAttribute('aria-hidden', 'true');
+            term.append(symbol, label + ':');
             const detail = document.createElement('dd');
-            term.textContent = label;
-            detail.textContent = value;
+            detail.textContent = value + ' ' + unit;
+            if (icon === 'cloud-moon' && data.sky) {
+                const sky = document.createElement('span');
+                sky.textContent = 'Sky is currently ' + data.sky;
+                detail.append(sky);
+            }
             list.append(term, detail);
         }
     } catch {

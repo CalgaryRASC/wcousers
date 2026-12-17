@@ -35,8 +35,31 @@ button:hover, button:focus-visible, button[aria-current] { opacity: 1 }
 main:not(.carousel) { padding: 0 5vw; max-width: 68rem; margin: auto }
 main a { color: #8cdada }
 img { max-width: 100% }
-dl { display: grid; grid-template-columns: auto auto; max-width: 34rem }
-dt, dd { border-bottom: 1px solid #495057; padding: .65rem 0 }
-dd { margin: 0; text-align: right; font-weight: bold }
 p { max-width: 70ch }
 .warning { color: #ffce81 }
+
+main.weather { padding: 2rem; max-width: none }
+.weather h1, .weather p { margin: 0; max-width: none }
+.weather h1, .weather #status, .weather #status + p {
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: .5rem;
+}
+.weather h1 { font-size: clamp(1.75rem, 4vw, 2.5rem) }
+.weather #status { font-size: 1.5rem }
+#readings {
+    display: grid;
+    grid-template-columns: max-content auto;
+    align-items: center;
+    column-gap: .4rem;
+    margin: 3.5rem 0 1rem;
+}
+#readings dt { display: flex; align-items: center; gap: .75rem }
+#readings .bi { font-size: 2.5rem; line-height: 1.25; width: 1em }
+#readings dd { margin: 0 }
+#readings span { display: inline-block; margin-left: .75rem }
+@media (max-width: 32rem) {
+    main.weather { padding: 1rem }
+    #readings { grid-template-columns: minmax(0, 1fr) 6rem }
+    #readings span { display: block; margin-left: 0 }
+}

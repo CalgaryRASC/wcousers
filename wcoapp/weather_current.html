@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dome weather · WCO Users</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="../site.css">
 <script defer src="../site.js"></script>
 </head>
@@ -19,11 +20,12 @@
   </details>
   <a href="https://calgary.rasc.ca/">Center Website: https://calgary.rasc.ca</a>
 </nav>
-<main>
-<h1>Dome weather</h1>
+<main class="weather">
+<h1>WCO Dome Sensors Current Weather</h1>
 <p id="status" role="status">Loading observations…</p>
+<p>Updates every 4 minutes</p>
 <dl id="readings"></dl>
-<p>The dome sensors report about every four minutes. The infrared sensor measures the sky slightly south of overhead. Direct sunlight can affect daytime readings.</p>
+<p><i>Note1: The cloud sensor is a 1 pixel FLIR camera that measures the sky temperature. When the sky is clear, it's looking at close to absolute zero (space) and "Cloud Delta" is high. When the sky is cloudy, it's measuring the temperature of the cloud and "Cloud Delta" is low. This is an average of the sky pointing slightly towards the south. Measurements are more accurate at night, and prone to error during the day when the sun is close to south and heating the sensor.</i></p>
 </main>
 </body>
 </html>
