@@ -1,0 +1,42 @@
+body { margin: 0; background: #212529; color: #dee2e6; font: 1rem/1.5 system-ui,sans-serif }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem .75rem; background: #2b3035; color: #ffffffa6 }
+nav a { color: inherit; text-decoration: none }
+nav a:hover, summary:hover { color: white }
+.brand { font-size: 1.25rem; padding: .3125rem 0; margin-right: .5rem; color: white }
+details { position: relative }
+summary { cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; display: inline-block; margin-left: .45em; border: .3em solid transparent; border-top-color: currentColor; vertical-align: -.12em }
+.menu { position: absolute; z-index: 2; top: calc(100% + .5rem); min-width: 10rem; background: #212529; border: 1px solid #495057; border-radius: .375rem; color: #dee2e6 }
+.menu a { display: block; padding: .55rem 1rem }
+.menu a:hover { background: #343a40 }
+.menu a + a { border-top: 1px solid #495057 }
+
+.carousel { position: relative; color: white; text-align: center }
+figure { margin: 0 }
+#photo { display: block; width: 100% }
+figcaption { position: absolute; inset: auto 15% 3.5rem; text-shadow: 0 1px 4px black }
+figcaption h1 { font-size: 1.25rem; font-weight: 500; line-height: 1.2; margin: 0 0 .5rem }
+button { cursor: pointer; color: white; border: 0; background: transparent; opacity: .5 }
+button:hover, button:focus-visible, button[aria-current] { opacity: 1 }
+#previous, #next { position: absolute; top: 0; bottom: 0; width: 15% }
+#previous { left: 0 }
+#next { right: 0 }
+#previous::before, #next::before { content: ""; display: inline-block; width: 1rem; height: 1rem; border: solid white; border-width: 2px 2px 0 0; transform: rotate(45deg) }
+#previous::before { transform: rotate(-135deg) }
+.indicators { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; gap: 6px }
+.indicators button { width: 30px; height: 23px; background: white content-box; padding: 10px 0 }
+#pause { position: absolute; right: .75rem; bottom: 1rem; text-shadow: 0 1px 3px black }
+@media (max-width: 767px) {
+    figcaption { display: none }
+    .indicators, #pause { bottom: .25rem }
+}
+
+main:not(.carousel) { padding: 0 5vw; max-width: 68rem; margin: auto }
+main a { color: #8cdada }
+img { max-width: 100% }
+dl { display: grid; grid-template-columns: auto auto; max-width: 34rem }
+dt, dd { border-bottom: 1px solid #495057; padding: .65rem 0 }
+dd { margin: 0; text-align: right; font-weight: bold }
+p { max-width: 70ch }
+.warning { color: #ffce81 }

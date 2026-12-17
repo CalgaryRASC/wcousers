@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilson Coulee Observatory · WCO Users</title>
+<link rel="stylesheet" href="./site.css">
+<script defer src="./site.js"></script>
+</head>
+<body>
+<nav>
+  <a class="brand" href="./">WCO Users</a>
+  <details>
+    <summary>Weather</summary>
+    <div class="menu">
+      <a href="./wcoapp/weather_current.html">Current</a>
+      <a href="./wcoapp/weather_forecast.html">Forecast</a>
+    </div>
+  </details>
+  <a href="https://calgary.rasc.ca/">Center Website: https://calgary.rasc.ca</a>
+</nav>
+<main class="carousel" aria-label="Observatory photos">
+  <figure>
+    <img id="photo" src="./carousel0.jpg" alt="Wilson Coulee Observatory">
+    <figcaption><h1>Wilson Coulee Observatory</h1><span id="credit">Mark Simpson</span></figcaption>
+  </figure>
+  <button id="previous" aria-label="Previous photo"></button>
+  <button id="next" aria-label="Next photo"></button>
+  <div class="indicators">
+    <button aria-label="Photo 1" aria-current="true"></button>
+    <button aria-label="Photo 2"></button>
+    <button aria-label="Photo 3"></button>
+    <button aria-label="Photo 4"></button>
+    <button aria-label="Photo 5"></button>
+  </div>
+  <button id="pause">Pause</button>
+</main>
+</body>
+</html>
